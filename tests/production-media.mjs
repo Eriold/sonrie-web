@@ -66,9 +66,9 @@ try {
   await failedVideo.evaluate(() => window.scrollTo(0, document.querySelector('[data-world]').offsetTop + 18.5 * innerHeight));
   await failedVideo.waitForFunction(() => document.querySelector('[data-stage]')?.dataset.segmentIndex === '3');
   await failedVideo.waitForFunction(() => document.querySelector('[data-status]')?.textContent?.includes('Video no disponible'));
-  assert.equal(await failedVideo.locator('[data-clip][data-index="2"].is-active').count(), 1, 'el clip anterior permanece visible si falla el cuarto');
+  assert.equal(await failedVideo.locator('[data-poster][data-index="3"].is-active').count(), 1, 'el póster del cuarto video permanece visible si falla el recurso');
 
-  console.log(JSON.stringify({ published: '5 MP4, 5 WebP, 5 pósters y 4 PNG idénticos a sus fuentes', scroll: '5 videos activos', finalPhoto: 'ok', failedVideo: 'respaldo visible', pageErrors }));
+  console.log(JSON.stringify({ published: '5 MP4, 5 WebP, 5 pósters y 4 PNG idénticos a sus fuentes', scroll: '5 videos activos', finalPhoto: 'ok', failedVideo: 'póster de respaldo visible', pageErrors }));
 } finally {
   await browser.close();
 }
