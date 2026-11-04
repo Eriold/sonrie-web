@@ -1,5 +1,9 @@
 # Estado y checklist — Sonríe Urrao
 
+## Configuración de agentes — 2026-10-31
+
+Se prepararon cuatro roles locales en `.codex/config.toml` y `.codex/agents/`: recorrido, interfaz, contenido_seo y verificacion. AGENTS.md define selección por tarea, autorización persistente, exclusividad de archivos e integración central. No se cambió código de la web ni se iniciaron agentes. Validación pendiente: el ejecutor dejó de iniciar procesos con `helper_unknown_error: setup refresh had errors`, por lo que no se pudo comprobar TOML ni ejecutar git diff --check. La carga nativa de roles debe comprobarse en una sesión nueva; se incluye alternativa mediante instrucciones explícitas al delegar. Estado: NEEDS_REVIEW.
+
 **Actualizado:** 2026-10-23. **Estado global:** recorrido audiovisual con personajes, diálogos y círculos luminosos compartidos por parada; los enlaces profesionales quedan ocultos hasta confirmar personas reales. **Prioridad actual:** F2-04 quedó aprobada por el usuario; F9-00 aún requiere validar la fluidez en iPhone e Infinix reales. La siguiente implementación es F7-01, diseño comercial con datos confirmados. Estados válidos: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`, `NEEDS_REVIEW`. Solo usar `COMPLETED` tras comprobar el criterio de aceptación.
 
 La [especificación completa](REQUIREMENTS.md) rige cada tarea. Los IDs permiten retomar trabajo y registrar pruebas. En las tablas, la columna **Resultado** resume la verificación o el motivo pendiente. Al ejecutar cada tarea, agregar debajo de su fase cualquier observación, comando y archivos concretos afectados.
@@ -186,3 +190,7 @@ La secuencia vigente es foto 1→video 1→foto 2→video 2→foto 3→video 3�
 **2026-10-28 — Ahorro de datos con scroll: IN_PROGRESS.** saveData ya no desactiva el recorrido: Lenis/ScrollTrigger siguen activos y se muestran pósteres por segmento sin solicitar MP4. Movimiento reducido conserva modo estático. pnpm check 0 diagnósticos, pnpm test 12/12, pnpm build correcto. Publicación pendiente.
 
 **2026-10-29 — Tutorial de scroll: IN_PROGRESS.** Añadido aviso de gesto para PC/táctil, se descarta al desplazarse o pulsar «Saltar», máximo tres presentaciones por navegador con localStorage tolerante a errores, y animación detenida con movimiento reducido. pnpm check 0 diagnósticos, pnpm test 12/12, pnpm build correcto. Revisión manual visual pendiente.
+
+**2026-10-29 — Ajuste de navegación tutorial: IN_PROGRESS.** «Saltar animación» ahora es botón separado arriba a la derecha; inicia secuencia de cinco presentaciones. Botones Anterior/Siguiente recorren Recepción, Consultorios 1–3 y Cierre. Límite de tres solo cuenta apariciones tutorial. pnpm test 12/12 y pnpm build correcto; pnpm check no devolvió resultado visible en esta sesión. Falta verificación en navegador y publicación.
+
+**2026-11-03 — Validación de Node/pnpm y navegador: NEEDS_REVIEW.** Con Node 24.13.1 y pnpm 12.15.0, `pnpm.cmd install --frozen-lockfile`, `pnpm.cmd check` (0 diagnósticos), `pnpm.cmd test` (12/12), `pnpm.cmd media:inspect` y `pnpm.cmd build` pasaron. En Dev y Preview pasaron recorrido reversible, navegación, personajes, diálogos, partículas, ahorro de datos, medios publicados, fallbacks y variantes móviles emuladas. Se actualizó `tests/particles-browser.mjs` para verificar el comportamiento vigente: `saveData` mantiene la navegación, evita solicitudes MP4 y detiene partículas. Safari/iPhone, Android físico y Firefox/Edge siguen sin prueba en esta sesión.

@@ -10,7 +10,6 @@ export function initMotion(): void {
   if (!world) return;
 
   const tutorial = world.querySelector<HTMLElement>('[data-scroll-tutorial]');
-  const tutorialSkip = world.querySelector<HTMLAnchorElement>('[data-tutorial-skip]');
   const tutorialKey = 'sonrie:scroll-tutorial:v1';
   let tutorialCount = 0;
   try {
@@ -24,7 +23,9 @@ export function initMotion(): void {
     try { window.localStorage.setItem(tutorialKey, String(tutorialCount + 1)); } catch { /* Continue without persistence. */ }
     const dismiss = (): void => { tutorial.hidden = true; };
     window.addEventListener('scroll', dismiss, { once: true, passive: true });
-    tutorialSkip?.addEventListener('click', dismiss, { once: true });
+    window.setTimeout(() => {
+      if (!tutorial.hidden) world.querySelector<HTMLButtonElement>('[data-skip-animation]')?.removeAttribute('hidden');
+    }, 350);
   }
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,0 +1,15 @@
+[agents.recorrido]
+description = "Motor de scroll, transiciones, videos, carga y rendimiento móvil de Sonríe."
+config_file = "agents/recorrido.toml"
+
+[agents.interfaz]
+description = "Diseño comercial, responsive, navegación alternativa y accesibilidad de Sonríe."
+config_file = "agents/interfaz.toml"
+
+[agents.contenido_seo]
+description = "Contenido confirmado, estructura editorial y SEO técnico de Sonríe."
+config_file = "agents/contenido_seo.toml"
+
+[agents.verificacion]
+description = "Revisión independiente y pruebas de regresión, accesibilidad y producción."
+config_file = "agents/verificacion.toml"

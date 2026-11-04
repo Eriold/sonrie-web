@@ -75,12 +75,19 @@ try {
   await economical.close();
 
   const saving = await browser.newPage();
+  const savingVideoRequests = [];
+  saving.on('request', (request) => {
+    if (/Parte_[1-5]\.[^/]*\.mp4$/.test(request.url())) savingVideoRequests.push(request.url());
+  });
   await saving.addInitScript(() => {
     Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });
   });
   await saving.goto(baseUrl, { waitUntil: 'domcontentloaded' });
-  await saving.waitForFunction(() => document.querySelector('[data-world]')?.dataset.motion === 'off');
-  assert.equal(await saving.locator('[data-particles]').getAttribute('data-running'), null);
+  await saving.evaluate(() => window.scrollTo(0, document.querySelector('[data-world]').offsetTop + 0.8 * innerHeight));
+  await saving.waitForFunction(() => document.querySelector('[data-particles]')?.dataset.activeStop === 'parada-1');
+  assert.equal(await saving.locator('[data-world]').getAttribute('data-motion'), null);
+  assert.equal(await saving.locator('[data-particles]').getAttribute('data-running'), 'false');
+  assert.deepEqual(savingVideoRequests, []);
   await saving.close();
 
   const reduced = await browser.newPage({ reducedMotion: 'reduce' });

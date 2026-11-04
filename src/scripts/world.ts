@@ -15,6 +15,11 @@ export function initWorld(world: HTMLElement, staticMode: boolean, scrollTo?: (p
   const modeSelect = world.querySelector<HTMLSelectElement>('[data-mode-select]');
   const timelineRail = world.querySelector<HTMLElement>('[data-timeline-rail]');
   const timelineSlider = world.querySelector<HTMLElement>('[data-timeline-slider]');
+  const skipAnimation = world.querySelector<HTMLButtonElement>('[data-skip-animation]');
+  const presentationNav = world.querySelector<HTMLElement>('[data-presentation-nav]');
+  const presentationCount = world.querySelector<HTMLElement>('[data-presentation-count]');
+  const presentationPrev = world.querySelector<HTMLButtonElement>('[data-presentation-prev]');
+  const presentationNext = world.querySelector<HTMLButtonElement>('[data-presentation-next]');
   const stopButtons = [...world.querySelectorAll<HTMLButtonElement>('[data-goto-stop]')];
   const stops = [...world.querySelectorAll<HTMLElement>('[data-stop]')];
   const videos = [...world.querySelectorAll<HTMLVideoElement>('[data-clip]')];
@@ -351,6 +356,38 @@ export function initWorld(world: HTMLElement, staticMode: boolean, scrollTo?: (p
     else window.scrollTo({ top: position, behavior: 'instant' });
     render(bounded);
   };
+  let presentationMode = false;
+  const presentationLabels = ['Recepción', 'Consultorio 1', 'Consultorio 2', 'Consultorio 3', 'Cierre'];
+  const goToPresentation = (index: number): void => {
+    const stopsWithSegments = timeline.segments
+      .map((segment, segmentIndex) => ({ segment, segmentIndex }))
+      .filter(({ segment }) => segment.stopUnits > 0);
+    const boundedIndex = Math.max(0, Math.min(stopsWithSegments.length - 1, index));
+    const entry = stopsWithSegments[boundedIndex];
+    if (!entry) return;
+    presentationMode = true;
+    const unit = entry.segment.stopStart + Math.min(0.02, entry.segment.stopUnits / 10);
+    navigateToProgress(unit / timeline.totalUnits);
+    if (presentationNav) presentationNav.hidden = false;
+    if (presentationCount) presentationCount.textContent = `${presentationLabels[boundedIndex] ?? 'Presentación'} · ${boundedIndex + 1} de ${stopsWithSegments.length}`;
+    if (presentationPrev) presentationPrev.disabled = boundedIndex === 0;
+    if (presentationNext) presentationNext.disabled = boundedIndex === stopsWithSegments.length - 1;
+  };
+  skipAnimation?.addEventListener('click', () => {
+    world.querySelector<HTMLElement>('[data-scroll-tutorial]')?.setAttribute('hidden', '');
+    skipAnimation.hidden = true;
+    goToPresentation(0);
+  });
+  presentationPrev?.addEventListener('click', () => {
+    if (!presentationMode) return;
+    const index = Math.max(0, stopButtons.findIndex((button) => Number(button.dataset.gotoStop) === activeIndex));
+    goToPresentation(index - 1);
+  });
+  presentationNext?.addEventListener('click', () => {
+    if (!presentationMode) return;
+    const index = Math.max(0, stopButtons.findIndex((button) => Number(button.dataset.gotoStop) === activeIndex));
+    goToPresentation(index + 1);
+  });
   const progressFromPointer = (clientY: number): number => {
     const bounds = timelineSlider?.getBoundingClientRect();
     return bounds && bounds.height > 0 ? (clientY - bounds.top) / bounds.height : lastProgress;
