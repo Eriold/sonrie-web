@@ -1,6 +1,11 @@
 ---
 import '../styles/global.css';
 import ScrollWorld from '../components/ScrollWorld.astro';
+import { brandLogoUrl, heroLogoUrl } from '../data/media';
+
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!doctype html>
@@ -8,16 +13,45 @@ import ScrollWorld from '../components/ScrollWorld.astro';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#304a6f" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={`${basePath}favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${basePath}favicon-16x16.png`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${basePath}favicon-32x32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${basePath}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${basePath}site.webmanifest`} />
     <title>Sonríe Urrao — sitio en preparación</title>
   </head>
   <body class="min-h-screen bg-white text-slate-900">
     <main>
-      <h1 class="sr-only">Sonríe Urrao</h1>
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-card">
+          <h1 id="cover-title" class="sr-only">Centro Odontológico Sonríe en Urrao</h1>
+          <img
+            class="cover-logo"
+            src={heroLogoUrl}
+            alt="Logotipo de Sonríe"
+            width="1630"
+            height="1001"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <p>Centro odontológico · Urrao, Antioquia</p>
+          <a class="cover-cta" href="#recorrido">Iniciar recorrido</a>
+        </div>
+      </section>
       <ScrollWorld />
       <header class="sticky top-0 z-10 bg-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-          <p class="text-2xl font-semibold">Sonríe Urrao</p>
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+          <img
+            src={brandLogoUrl}
+            alt="Sonríe, odontología especializada"
+            width="500"
+            height="500"
+            loading="lazy"
+            decoding="async"
+            class="h-[4.5rem] w-28 rounded-sm object-cover sm:h-20 sm:w-32"
+          />
           <a class="underline underline-offset-4" href="#despues-del-recorrido">Ir al contenido</a>
         </div>
       </header>
@@ -28,3 +62,92 @@ import ScrollWorld from '../components/ScrollWorld.astro';
     </main>
   </body>
 </html>
+
+<style>
+  .cover {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3.5rem);
+    background: #f2f7fa;
+  }
+
+  .cover-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(100%, 76rem);
+    min-height: min(76svh, 48rem);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2.2vh, 1.5rem);
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 5rem);
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background:
+      radial-gradient(ellipse at 15% 10%, rgb(126 181 211 / 28%), transparent 36%),
+      linear-gradient(135deg, #304a6f, #0154a4);
+    box-shadow: 0 1.5rem 4rem rgb(48 74 111 / 20%);
+    color: #fff;
+    text-align: center;
+  }
+
+  .cover-logo {
+    display: block;
+    width: min(100%, clamp(15rem, 48vw, 43rem));
+    height: auto;
+    flex: 0 1 auto;
+  }
+
+  .cover-card p {
+    margin: 0;
+    color: rgb(255 255 255 / 88%);
+    font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+  }
+
+  .cover-cta {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    color: #304a6f;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .cover-cta:hover {
+    transform: translateY(-2px);
+    background: #edf6fb;
+  }
+
+  .cover-cta:focus-visible {
+    outline: 3px solid #05abde;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .cover-card {
+      min-height: min(74svh, 42rem);
+      gap: 1rem;
+      padding: 2rem 1.5rem;
+    }
+
+    .cover-logo {
+      width: min(100%, 21rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-cta {
+      transition: none;
+    }
+  }
+</style>

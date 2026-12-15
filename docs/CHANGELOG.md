@@ -1,5 +1,66 @@
 # Historial de cambios
 
+## 2026-12-14 — Organización de información recibida de Estela
+
+- Se creó `docs/ESTELA.md` como resumen de contacto, sede, horario, servicios, identidad y pendientes, conservando `info-estela.txt` como fuente intacta.
+- Se diferenciaron los datos reportados por Estela de los textos comerciales y clínicos atribuidos a IA; se dejaron estos últimos en revisión y fuera de producción.
+- Se actualizaron `PROGRESS.md`, `REQUIREMENTS.md`, `MEDIA.md` y `DECISIONS.md` con el estado de información y sus límites de publicación.
+- No se modificó el sitio ni se ejecutaron pruebas de producto.
+
+## 2026-12-14 — Confirmación de contacto y ubicación
+
+- Por decisión del usuario, el teléfono secundario queda omitido; se conserva únicamente el WhatsApp principal para publicación.
+- Se añadió a `docs/ESTELA.md` el enlace de Google Maps y las coordenadas proporcionadas.
+- Se actualizaron F7-02 y la lista de información pendiente.
+
+## 2026-12-14 — Confirmación de trayectoria
+
+- El usuario confirmó que Sonríe tiene más de 20 años de trayectoria.
+- Se actualizó `docs/ESTELA.md` y F7-01; las frases comerciales trabajadas con IA siguen pendientes de aprobación como texto final.
+
+## 2026-12-14 — Identidad visual de Sonríe
+
+- Se registró el tratamiento habitual del logo blanco sobre fondo de color, la paleta `#7eb5d3`, `#304a6f`, `#05abde`, `#0154a4`, `#4b76ff` y las tipografías League Spartan, Poppins y Questrial.
+- Se actualizó la lista de información pendiente: falta el archivo nuevo del logo, además de la imagen social y redes oficiales.
+
+## 2026-12-14 — Integración de archivos del logo
+
+- Se movieron y renombraron los logos recibidos a `assets/branding/sonrie-logo-blanco.png` y `sonrie-logo-blanco.svg`, conservando su contenido original.
+- El PNG se integró en el encabezado de la página; el SVG se conserva como variante fuente y queda pendiente revisar su exportación, que en la rasterización local mostró solo el fondo.
+- Se actualizó el inventario de medios y se retiró el logo de la lista de archivos faltantes.
+- `pnpm.cmd build` completó; `pnpm.cmd check` informó 0 diagnósticos. No se ejecutaron pruebas automatizadas.
+
+## 2026-12-14 — Integración del favicon
+
+- Se movieron los iconos recibidos a `public/` y se añadieron sus referencias al `<head>` de Astro.
+- Se configuró el tema con el azul `#304a6f` y se completó `site.webmanifest` para Sonríe, con rutas relativas compatibles con subrutas.
+- Se comprobó el build en la raíz y en la subruta `/sonrie-web`; se corrigió la barra faltante de `BASE_URL`. `pnpm.cmd check` pasó sin diagnósticos.
+
+## 2026-12-14 — Portada con el logotipo independiente
+
+- Se conservó el SVG original recibido y se creó una variante web sin los 11 clip paths que hacían invisible el arte.
+- La página abre con una portada de marca sobre azul de contraste, con el logotipo solo y un enlace directo al recorrido.
+- Se añadió el destino `#recorrido` al componente del tour y se actualizó el inventario de medios.
+- Chrome visualizó la portada en 1440×900 y 390×844; el CTA funciona y no hubo errores de página. Build, compilación bajo `/sonrie-web` y Astro Check pasaron. El detector Impeccable no encontró hallazgos.
+
+## 2026-12-14 — Organización del contenido de ortodoncia
+
+- Se extrajo y organizó la sección «Ortodoncia - Parte 2: Nivel especialista» de `info-estela.txt` en `docs/contenido-clinico/ortodoncia-parte-2.md`.
+- Inicialmente se dejó pendiente de revisión profesional; la aclaración registrada abajo reemplaza ese estado.
+
+## 2026-12-14 — Aclaración sobre validación de Estela
+
+- El usuario confirma que toda la información proporcionada por Estela en `info-estela.txt` está validada por ella, incluidos los contenidos clínicos y comerciales.
+- Se corrigió el estado del contenido de ortodoncia y se registró el precio de limpieza aproximado de $120.000 COP con su contexto de valoración y plan de tratamiento.
+- Los pendientes restantes son de selección, adaptación editorial y publicación, no de validación profesional del material fuente.
+
+## 2026-12-14 — Visibilidad de servicios y tipografías locales
+
+- Se comprobó que el sitio no tenía servicios publicados; la sección comercial actual sigue en «Información en preparación». Se registra la decisión de mantener servicios y precios ocultos hasta nueva indicación.
+- Se descargaron las tipografías de marca en WOFF2 con licencias OFL a `assets/fonts/` y se conectaron desde CSS local para no depender de Google Fonts.
+- Asignación: League Spartan en encabezados, Poppins en texto general y Questrial en el texto breve de apoyo de la portada.
+- Astro Check reportó 0 errores, advertencias ni hints; el build produjo una página y cinco fuentes WOFF2 bajo `dist/_astro/`. `git diff --check` pasó. La captura automatizada no abrió el navegador local (error 10054).
+
 ## 2026-10-22 — Base documental
 
 - Se añadió guía de continuidad en `AGENTS.md`.

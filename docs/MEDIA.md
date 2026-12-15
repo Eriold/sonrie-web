@@ -1,5 +1,9 @@
 # Inventario de medios
 
+## Tipografías de marca
+
+Las familias indicadas por el usuario están guardadas localmente en `assets/fonts/` en WOFF2 Latin: League Spartan variable, Poppins 400/500/600 y Questrial 400. El CSS las carga desde `src/styles/global.css`; la página no consulta Google Fonts. Se incluyen las licencias OFL junto a los binarios. Roles: League Spartan para encabezados, Poppins para texto general y Questrial para el texto corto de apoyo de la portada.
+
 Inspección local: 2026-10-22. Rutas actuales relativas a la raíz: `assets/`. Tamaños exactos en bytes. Metadatos de video leídos con OpenCV; imágenes con Pillow. No se copiaron, recodificaron ni alteraron los originales.
 
 ## Videos
@@ -103,6 +107,21 @@ Con `SONRIE_AUDIT_SLOW=1` se simuló 4 Mb/s y 150 ms de latencia. Las entradas a
 | `Friendly Mint Receptionist Illustration.png` | 1.447.656 | 1024×1536 | Canal alfa | Pendiente |
 | `Friendly Orthodontist Presenting Braces Model.png` | 858.821 | 1086×1448 | Canal alfa | Pendiente |
 
+## Identidad de marca
+
+| Archivo | Tamaño | Dimensiones / formato | Fondo y uso |
+| --- | ---: | --- | --- |
+| `assets/branding/sonrie-logo-blanco.png` | 21.992 bytes | 500×500, PNG RGBA | Arte blanco con fondo carbón opaco (`#242424`); usado en el encabezado posterior al recorrido, recortado con `object-fit: cover` para mostrar el lockup apaisado. |
+| `assets/branding/sonrie-logo-blanco.svg` | 50.428 bytes | SVG, viewBox cuadrado | Se conserva como variante vectorial original. La rasterización local con Sharp mostró el fondo carbón sin el arte blanco; por eso no se selecciona para renderizar en el sitio hasta revisar/corregir su exportación. |
+| `assets/branding/sonrie-logotipo-solo.svg` | 38.957 bytes | SVG, 243×149 px de tamaño intrínseco | Variante web corregida del recurso nuevo, arte blanco transparente; se muestra en la portada sobre caja azul de contraste. Se retiraron 11 referencias a clip paths que ocultaban todo el arte en navegador. |
+| `assets/branding/sonrie-logotipo-solo-original.svg` | 39.272 bytes | SVG original recibido | Copia intacta del archivo recibido, conservada para edición de marca. |
+
+Los primeros archivos fueron renombrados y movidos desde la raíz del proyecto sin alterar su contenido. El logotipo solo conserva su original intacto y usa una variante derivada para retirar las máscaras de recorte defectuosas. La paleta y las fuentes recibidas se documentan en `ESTELA.md` y `REQUIREMENTS.md`.
+
+## Favicon y accesos de dispositivo
+
+Los archivos recibidos en `favicon/` se movieron a `public/` para conservar nombres estándar y servirse directamente: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` y `site.webmanifest`. `index.astro` los referencia usando `import.meta.env.BASE_URL`, de modo que las rutas respeten la raíz del dominio o el subdirectorio configurado para GitHub Pages. El manifiesto usa rutas relativas para encontrar los iconos en ambos casos.
+
 Estos son los nombres completos reales. La asignación a roles, identidad y espacios exige inspección visual y validación editorial. Hay cuatro PNG para cinco roles previstos; no asignar un personaje ficticio a un profesional real.
 
 ### F5-01 — Inspección visual y asignación provisional (2026-10-22)
@@ -137,4 +156,4 @@ La comparación de una muestra vertical del video 2 se revisó visualmente en `d
 - [x] Medir seek y scrubbing en Chrome local, carga de red y silencio de las pistas AAC; F4-03. Compatibilidad en otros navegadores y posible recodificación derivada quedan para F9-01 según resultados.
 - [ ] Inspeccionar transparencia efectiva y contenido de cada PNG, y asignar rol sin atribuir nombre ni credenciales.
 - [x] Definir pósters a partir de videos, estrategia de carga y rutas publicadas; conservar `assets/`. Verificado en F4-02 con el build estático servido.
-- [ ] Registrar logo, imagen social y datos del negocio cuando se reciban.
+- [ ] Registrar imagen social y redes oficiales cuando se reciban. El logo ya está guardado en `assets/branding/`; falta decidir si se crea una variante para compartir. Los datos operativos de sede recibidos de Estela se documentan en [`ESTELA.md`](ESTELA.md) y se consideran validados por Estela.

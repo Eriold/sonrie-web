@@ -134,6 +134,8 @@ No inventes horarios, profesionales, especialidades, precios, testimonios, equip
 
 Cualquier dato no confirmado debe quedar marcado como pendiente de validación y nunca publicarse como información definitiva.
 
+La información recibida de Estela y su estado editorial se organizan en [`docs/ESTELA.md`](ESTELA.md). El usuario confirma que la información proporcionada por Estela está validada por ella; las decisiones editoriales de selección, formato y ubicación se registran como pendientes sin cuestionar la validez de la fuente.
+
 ---
 
 # 5. INVENTARIO DE RECURSOS EXISTENTES
@@ -614,6 +616,10 @@ Dirección artística:
 - Cercana.
 - Profesional.
 - Legible.
+
+**Actualización de identidad visual recibida (2026-12-14):** la paleta indicada por el usuario es `#7eb5d3`, `#304a6f`, `#05abde`, `#0154a4` y `#4b76ff`. Las tipografías indicadas son League Spartan, Poppins y Questrial; la asignación por nivel de texto se define en el sistema visual. El logo suele usarse en blanco sobre un fondo de color contrastante. Falta recibir el archivo nuevo del logo. El estado y detalle de marca se mantienen en [`docs/ESTELA.md`](ESTELA.md).
+
+**Actualización de portada (2026-12-14):** el logotipo independiente blanco debe ser la imagen protagonista de la portada y presentarse dentro de una superficie con fondo de la paleta que asegure contraste. La portada ofrece acceso directo al recorrido.
 
 El recorrido debe ocupar visualmente gran parte de la pantalla.
 

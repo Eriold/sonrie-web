@@ -157,3 +157,37 @@ El usuario pidió que la línea horizontal que señala la posición fuese más p
 ## D-037 — Encabezado posterior y fijo (2026-10-23)
 
 La marca y el enlace «Ir al contenido» se muestran después de todo el recorrido audiovisual, no al abrir la página. El encabezado es un hermano posterior de `ScrollWorld` y usa `position: sticky; top: 0`, por lo que entra naturalmente desde abajo al terminar el stage y queda arriba durante las secciones posteriores, sin escuchar eventos de scroll ni añadir animación. El fondo blanco cubre todo el ancho para mantener legible el texto. La sección provisional siguiente tiene al menos una altura de viewport para permitir que el encabezado alcance el borde superior; `scroll-margin` evita que el salto oculte su título. El `h1` accesible permanece antes del recorrido y la marca visible se presenta como texto para conservar un orden de encabezados útil.
+
+## D-038 — Procedencia y estado editorial de los datos de Estela (2026-12-14)
+
+`info-estela.txt` se conserva como fuente original y `docs/ESTELA.md` como resumen estructurado. El usuario aclara que todo lo proporcionado allí por Estela está validado por ella como profesional, incluso el contenido que el documento identifica como trabajado con IA. Las adaptaciones para el sitio deben conservar su sentido. El precio de limpieza indicado es aproximadamente $120.000 COP, precedido por valoración y plan de tratamiento. Las decisiones posteriores sobre el teléfono secundario, el mapa y la trayectoria se registran abajo.
+
+### Actualización — contacto y mapa (2026-12-14)
+
+El usuario decide omitir el teléfono secundario por ahora y publicar únicamente el WhatsApp principal `+57 304 293 7080`. También proporciona el enlace de Google Maps de Centro Odontológico Sonríe, cuyas coordenadas son `6.3168701, -76.1332332`. Se registra en `docs/ESTELA.md` y se puede usar como destino del enlace de ubicación.
+
+El usuario confirma que Sonríe tiene más de 20 años de trayectoria. El dato queda confirmado para el contenido comercial; las frases alrededor de él en `info-estela.txt` siguen siendo propuestas trabajadas con IA y requieren aprobación antes de usarse como descripción final.
+
+### Actualización — identidad visual recibida (2026-12-14)
+
+El usuario indica que el logo suele mostrarse en blanco sobre un fondo de color contrastante. La paleta de marca es `#7eb5d3`, `#304a6f`, `#05abde`, `#0154a4` y `#4b76ff`; las tipografías son League Spartan, Poppins y Questrial. Se pueden usar estos valores como base del diseño comercial. Falta el archivo del logo nuevo y definir la asignación tipográfica dentro de la interfaz.
+
+## D-039 — Portada para el logotipo independiente (2026-12-14)
+
+El usuario aporta `logotipo-solo.svg` y pide que sea la imagen principal de la portada, dentro de una superficie con suficiente contraste. Se elige provisionalmente una caja amplia con fondo azul `#304a6f` y un matiz `#0154a4`, ambos de la paleta indicada, para que el arte blanco se lea claramente. La portada incluye solo información ya confirmada (centro odontológico y Urrao) y una acción para iniciar el recorrido; no añade lemas ni promesas comerciales pendientes de aprobación. El original se conserva separado de la variante que retira clip paths defectuosos.
+
+## D-040 — Organización del contenido de ortodoncia especialista (2026-12-14)
+
+La sección «Ortodoncia - Parte 2: Nivel especialista» añadida a `info-estela.txt` se organiza en `docs/contenido-clinico/ortodoncia-parte-2.md`. El usuario confirma que la información proporcionada por Estela está validada por ella. Se considera pendiente la adaptación editorial y el formato web, no la validación profesional del contenido fuente.
+
+## D-041 — Información de Estela validada por la profesional (2026-12-14)
+
+El usuario aclara que toda la información que Estela proporcionó en `info-estela.txt` está validada por ella, incluidos textos comerciales y clínicos y el precio aproximado de limpieza de $120.000 COP. Esta aclaración reemplaza las reservas anteriores basadas en que algunas frases fueron trabajadas con IA. Se puede usar la información al preparar el sitio, conservando condiciones, contexto y sentido; las decisiones de diseño, selección, formato y publicación que no constan en la fuente siguen siendo editoriales.
+
+## D-042 — Servicios y precios ocultos hasta nueva indicación (2026-12-14)
+
+El usuario pide desactivar cualquier servicio visible en la web. La inspección de `src/pages/index.astro` encontró que no había listado ni tarjetas de servicios activos: la página muestra «Información en preparación». Se registra que servicios y precios deben permanecer fuera de la presentación pública hasta que el usuario indique reactivarlos; esta decisión no pone en duda la información validada por Estela.
+
+## D-043 — Tipografías de marca alojadas localmente (2026-12-14)
+
+Para evitar solicitudes a Google Fonts, se descargaron las variantes WOFF2 Latin necesarias de League Spartan, Poppins y Questrial, junto con sus licencias OFL, en `assets/fonts/`. Se usan League Spartan en encabezados, Poppins como familia general y Questrial en el texto breve de apoyo de la portada; `src/styles/global.css` referencia los archivos locales con `font-display: swap`.

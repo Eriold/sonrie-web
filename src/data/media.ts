@@ -27,6 +27,11 @@ import recepcion from '../../assets/Friendly Mint Receptionist Illustration.png?
 import espejo from '../../assets/Friendly Anime Dentist with Dental Mirror.png?url';
 import modeloDental from '../../assets/Friendly Anime Dentist Demonstrating Dental Model.png?url';
 import modeloAparatos from '../../assets/Friendly Orthodontist Presenting Braces Model.png?url';
+import sonrieLogo from '../../assets/branding/sonrie-logo-blanco.png?url';
+import sonrieWordmark from '../../assets/branding/sonrie-logotipo-solo.svg?url';
+
+export const brandLogoUrl = sonrieLogo;
+export const heroLogoUrl = sonrieWordmark;
 
 export const videoUrls: Readonly<Record<string, string>> = {
   'Parte_1.mp4': parte1,

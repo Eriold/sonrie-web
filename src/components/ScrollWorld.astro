@@ -21,7 +21,7 @@ const dialogueLayers = stopSegments.flatMap(({ segment, segmentIndex }, stopInde
 const isDev = import.meta.env.DEV;
 ---
 
-<section class="world" data-world style={`--desktop-world-height: ${100 * (timeline.totalUnits + 1)}svh; --mobile-world-height: ${100 * (mobileTimeline.totalUnits + 1)}svh`} aria-label="Recorrido visual de Sonríe">
+<section class="world" id="recorrido" data-world style={`--desktop-world-height: ${100 * (timeline.totalUnits + 1)}svh; --mobile-world-height: ${100 * (mobileTimeline.totalUnits + 1)}svh`} aria-label="Recorrido visual de Sonríe">
   <div class="stage" data-stage>
     <div class="fallback" aria-hidden="true"></div>
     {timeline.segments.map((segment, index) => (

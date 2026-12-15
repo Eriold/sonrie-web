@@ -4,7 +4,7 @@
 
 Se prepararon cuatro roles locales en `.codex/config.toml` y `.codex/agents/`: recorrido, interfaz, contenido_seo y verificacion. AGENTS.md define selección por tarea, autorización persistente, exclusividad de archivos e integración central. No se cambió código de la web ni se iniciaron agentes. Validación pendiente: el ejecutor dejó de iniciar procesos con `helper_unknown_error: setup refresh had errors`, por lo que no se pudo comprobar TOML ni ejecutar git diff --check. La carga nativa de roles debe comprobarse en una sesión nueva; se incluye alternativa mediante instrucciones explícitas al delegar. Estado: NEEDS_REVIEW.
 
-**Actualizado:** 2026-10-23. **Estado global:** recorrido audiovisual con personajes, diálogos y círculos luminosos compartidos por parada; los enlaces profesionales quedan ocultos hasta confirmar personas reales. **Prioridad actual:** F2-04 quedó aprobada por el usuario; F9-00 aún requiere validar la fluidez en iPhone e Infinix reales. La siguiente implementación es F7-01, diseño comercial con datos confirmados. Estados válidos: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`, `NEEDS_REVIEW`. Solo usar `COMPLETED` tras comprobar el criterio de aceptación.
+**Actualizado:** 2026-12-14. **Estado global:** recorrido audiovisual con personajes, diálogos y círculos luminosos compartidos por parada; los enlaces profesionales quedan ocultos hasta confirmar personas reales. Se incorporó información comercial y clínica validada por Estela en [docs/ESTELA.md](ESTELA.md). **Prioridad actual:** F2-04 quedó aprobada por el usuario; F9-00 aún requiere validar la fluidez en iPhone e Infinix reales. La siguiente implementación es F7-01, diseño comercial con información confirmada, con pendientes de selección editorial y publicación. Estados válidos: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`, `NEEDS_REVIEW`. Solo usar `COMPLETED` tras comprobar el criterio de aceptación.
 
 La [especificación completa](REQUIREMENTS.md) rige cada tarea. Los IDs permiten retomar trabajo y registrar pruebas. En las tablas, la columna **Resultado** resume la verificación o el motivo pendiente. Al ejecutar cada tarea, agregar debajo de su fase cualquier observación, comando y archivos concretos afectados.
 
@@ -42,16 +42,16 @@ La [especificación completa](REQUIREMENTS.md) rige cada tarea. Los IDs permiten
 
 | ID | Estado | Tarea y criterio de aceptación | Archivos previstos | Depende de | Resultado |
 | --- | --- | --- | --- | --- | --- |
-| F7-01 | PENDING | Diseñar portada y secciones semánticas: negocio, servicios confirmados, instalaciones, ubicación, contacto y FAQ. | `src/pages/index.astro`, componentes, estilos | F1-03 | Pendiente; datos comerciales por validar. |
-| F7-02 | PENDING | Configurar CTA WhatsApp y navegación alternativa usable sin videos. No mostrar número inventado. | `src/data/contact.ts`, componentes | F7-01 | Pendiente; requiere número oficial para enlace real. |
+| F7-01 | PENDING | Diseñar portada y secciones semánticas: negocio, servicios confirmados, instalaciones, ubicación, contacto y FAQ. | `src/pages/index.astro`, componentes, estilos | F1-03 | Portada inicial y logotipo independiente implementados sobre azul profundo; CTA enlaza al recorrido. La página actual muestra «Información en preparación» y no publica lista de servicios ni precios. Por instrucción del usuario, mantenerlos ocultos hasta nueva indicación. |
+| F7-02 | PENDING | Configurar CTA WhatsApp y navegación alternativa usable sin videos. No mostrar número inventado. | `src/data/contact.ts`, componentes | F7-01 | Publicar solo el WhatsApp principal: +57 304 293 7080; el usuario decidió omitir el secundario. Mapa y coordenadas recibidos; falta aprobar el mensaje prellenado. |
 | F7-03 | PENDING | Validar diseño móvil, capas, foco y contraste con imágenes reales. | componentes/estilos | F3-03, F5-03, F7-01 | Pendiente. |
 
 ## Fase 8 — Educación y SEO
 
 | ID | Estado | Tarea y criterio de aceptación | Archivos previstos | Depende de | Resultado |
 | --- | --- | --- | --- | --- | --- |
-| F8-01 | PENDING | Preparar artículos con URL independiente; publicar contenido clínico solo después de revisión editorial. | `src/pages/salud-oral/`, datos de artículos | F7-01 | Pendiente. |
-| F8-02 | PENDING | Implementar metadatos, canonical, OG, sitemap, robots, enlazado y esquema adecuado a datos confirmados. | layout, páginas, configuración | F7-01 | Pendiente; dominio y datos por validar. |
+| F8-01 | PENDING | Preparar artículos con URL independiente y adaptar editorialmente el contenido clínico validado por Estela. | `src/pages/salud-oral/`, datos de artículos | F7-01 | La sección de ortodoncia especialista está organizada en [ortodoncia-parte-2.md](contenido-clinico/ortodoncia-parte-2.md); el contenido fuente está validado por Estela, pendiente decidir selección y formato web. |
+| F8-02 | PENDING | Implementar metadatos, canonical, OG, sitemap, robots, enlazado y esquema adecuado a datos confirmados. | layout, páginas, configuración | F7-01 | Favicon, iconos de dispositivo y manifiesto integrados. Sigue pendiente el resto de metadatos/SEO, dominio y datos confirmados. |
 
 ## Fase 9 — Optimización y pruebas
 
@@ -66,17 +66,45 @@ La [especificación completa](REQUIREMENTS.md) rige cada tarea. Los IDs permiten
 | ID | Estado | Tarea y criterio de aceptación | Archivos previstos | Depende de | Resultado |
 | --- | --- | --- | --- | --- | --- |
 | F10-01 | PENDING | Documentar instalación, configuración, medios y despliegue; revisar MVP contra los 17 criterios de `REQUIREMENTS.md`. | `README.md`, `docs/*.md` | F9-02 | Pendiente. |
-| F10-02 | PENDING | Revisar datos comerciales y editoriales pendientes antes de cualquier publicación. | contenido y `docs/PROGRESS.md` | F10-01 | Pendiente; validación del negocio. |
+| F10-02 | PENDING | Revisar datos comerciales y editoriales pendientes antes de cualquier publicación. | contenido y `docs/PROGRESS.md` | F10-01 | Pendiente; consultar [docs/ESTELA.md](ESTELA.md) para decisiones editoriales, activos faltantes y datos de publicación. |
 
-## Datos pendientes de validación del negocio
+## Estado de información comercial
 
-- [ ] Número oficial de WhatsApp, teléfono y otros canales.
-- [ ] Dirección exacta, enlace de mapa y horario.
-- [ ] Servicios reales y habilitados, profesionales, autorizaciones y marca/logo.
-- [ ] Texto comercial, FAQ y contenido clínico revisados.
-- [ ] Dominio final, imagen social y condiciones de publicación.
+La conversación con Estela está organizada en [docs/ESTELA.md](ESTELA.md). El usuario confirma que todo lo proporcionado por Estela, incluido el precio aproximado de limpieza de $120.000 COP, está validado por ella. Los pendientes que siguen son de decisión editorial, actualización o publicación:
+
+- [x] Decidir el teléfono público: por ahora se omite el número secundario y se conserva solo el WhatsApp principal.
+- [ ] Confirmar que el WhatsApp principal acepta mensajes web y aprobar el mensaje prellenado.
+- [ ] Confirmar formato oficial de dirección, horario regular y cierres/excepciones en festivos. El enlace de mapa ya está recibido.
+- [x] Información de contacto, horario, servicios, textos comerciales y contenido clínico proporcionada por Estela: el usuario confirma que está validada por ella.
+- [x] Confirmar el dato de trayectoria: más de 20 años.
+- [ ] Elegir la versión de descripción institucional y adaptar los textos/FAQ al diseño sin cambiar su sentido.
+- [ ] Preparar imagen social y registrar redes oficiales. Logo en PNG/SVG, paleta y tipografías recibidos; consultar [docs/ESTELA.md](ESTELA.md). El PNG aparece en el encabezado y el logotipo independiente SVG corregido está en la portada.
+- [ ] Confirmar profesionales, roles, credenciales y consentimiento para publicar perfiles o imágenes.
+- [ ] Confirmar dominio final y condiciones de publicación. Mantener servicios y precios ocultos hasta nueva indicación del usuario.
 
 ## Registro de esta sesión
+
+El 2026-12-14 se revisó `info-estela.txt` y se organizó en `docs/ESTELA.md`. En la actualización posterior, el usuario confirmó que toda la información proporcionada por Estela, incluidos textos comerciales, FAQ clínicas y el precio aproximado, está validada por ella. `info-estela.txt` permanece intacto y sin seguimiento Git.
+
+El 2026-12-14 el usuario decidió omitir el teléfono secundario y proporcionó el enlace de Google Maps. Se actualizó `docs/ESTELA.md` con el enlace y las coordenadas 6.3168701, -76.1332332; F7-02 y la lista de confirmaciones ahora indican que solo se use el WhatsApp principal.
+
+El 2026-12-14 el usuario confirmó que Sonríe tiene más de 20 años. Se actualizó `docs/ESTELA.md` y F7-01 para permitir usar el dato de trayectoria; las frases promocionales del archivo fuente siguen pendientes de aprobación porque allí se identifican como propuestas trabajadas con IA.
+
+El 2026-12-14 el usuario indicó que el logo suele aplicarse en blanco sobre un fondo de color contrastante y proporcionó la paleta `#7eb5d3`, `#304a6f`, `#05abde`, `#0154a4`, `#4b76ff` y las familias League Spartan, Poppins y Questrial. Se registró en `docs/ESTELA.md`; en ese momento el archivo nuevo del logo aún faltaba, y se incorporó posteriormente en esta sesión.
+
+El 2026-12-14 el usuario añadió `logo.png` y `logo.svg` en la raíz. Se movieron y renombraron sin alterar su contenido a `assets/branding/sonrie-logo-blanco.png` y `.svg`. La página usa el PNG en el encabezado posterior al recorrido; se conserva el SVG como fuente, pues la rasterización local no mostró el arte blanco. Se actualizaron `docs/MEDIA.md`, `docs/ESTELA.md` y el inventario de esta fase.
+
+Verificación del cambio de logos: `pnpm.cmd build` completó una página estática; `pnpm.cmd check` informó 0 errores, advertencias y sugerencias; `dist/index.html` referencia el PNG versionado en `dist/_astro/`. `git diff --check` pasó, con avisos de conversión CRLF/LF de Git en documentos existentes. No se ejecutaron pruebas automatizadas ni se alteró el arte de origen.
+
+El usuario añadió los iconos del sitio en `favicon/`. Se movieron a `public/`, se conectaron ICO, PNG, Apple touch icon y manifiesto al `<head>`, y se configuró el color de tema `#304a6f`. El manifiesto quedó con el nombre del centro y rutas relativas para los iconos. La primera compilación bajo `/sonrie-web` detectó que `BASE_URL` podía carecer de barra final; se normalizó `basePath` y la repetición generó correctamente `/sonrie-web/favicon.ico`, los otros iconos y `/sonrie-web/site.webmanifest`. Verificación: build estático correcto y `pnpm.cmd check` con 0 errores, advertencias ni sugerencias. No se ejecutaron pruebas automatizadas.
+
+El usuario añadió `logotipo-solo.svg` para la portada. El SVG original renderizaba completamente transparente por 11 referencias de clip path; se conservó intacto como `assets/branding/sonrie-logotipo-solo-original.svg` y se generó una variante sin esas referencias para el sitio. `index.astro` ahora inicia con portada a pantalla completa, caja de contraste azul basada en la paleta recibida, logotipo blanco, localidad y acceso al recorrido (`#recorrido`). La elección provisional es `#304a6f` con transición a `#0154a4`; el usuario puede pedir otro color.
+
+Verificación de la portada: captura visual manual en Chrome a 1440×900 y 390×844; el SVG cargó en ambos tamaños, el ancho de documento móvil se mantuvo en 390 px, el CTA cambió el hash a `#recorrido` y no hubo errores de página. `pnpm.cmd build` produjo la página estática, también con `PUBLIC_BASE_PATH=/sonrie-web`, donde el SVG versionado usa esa subruta; `pnpm.cmd check` registró 0 errores, advertencias ni sugerencias. `impeccable detect --json --changed` devolvió `[]`. La orden `impeccable shot` no pudo crear el contexto del navegador (error 10054); se sustituyó por capturas directas con Playwright y se inspeccionaron visualmente.
+
+El usuario compartió una nueva sección «Ortodoncia - Parte 2: Nivel especialista» al final de `info-estela.txt`. Se organizó en `docs/contenido-clinico/ortodoncia-parte-2.md`; el usuario confirma que el contenido proporcionado por Estela está validado. El original fuente permanece intacto; queda pendiente elegir y adaptar el material para el sitio.
+
+El 2026-12-14 el usuario pidió apagar cualquier presentación pública de servicios y actualizar la memoria. La revisión de `src/pages/index.astro` encontró que no había lista ni tarjetas de servicios activas: la sección posterior al recorrido muestra «Información en preparación». Se registra la instrucción de mantener servicios y precios ocultos hasta nueva indicación. También se descargaron League Spartan, Poppins y Questrial en WOFF2 con sus licencias a `assets/fonts/`, se asignaron roles tipográficos y se integraron por CSS local. Verificación: `pnpm.cmd check` (0 errores, advertencias ni hints), `pnpm.cmd build` (página estática con cinco fuentes WOFF2 publicadas bajo `dist/_astro/`), detector Impeccable `[]` y `git diff --check` correcto. La captura automatizada de Impeccable no abrió el navegador local (error 10054); no se hizo revisión visual de esa sesión.
 
 La sesión inicial revisó `start.txt`, los 18 archivos de `assets/` y la referencia Arko. La inspección básica confirmó 5 MP4, 9 imágenes de espacios y 4 PNG de personajes.
 
